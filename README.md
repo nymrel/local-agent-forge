@@ -13,6 +13,10 @@ Local Agent Forge is a pre-release, source-available toolkit for probing local i
 | Build or troubleshoot an integration | Follow [source evaluation](#evaluate-from-source), then run `node bin/local-forge.js health`. | The CLI probes the five default local adapter endpoints. If a probe fails, check that its inference server is running at that default URL; a custom SDK endpoint needs an adapter-specific health check before sending a prompt. |
 | Connect an agent | Build the source checkout, then configure a compatible stdio host to launch `node /absolute/path/to/local-agent-forge/bin/local-forge.js mcp`. | Start with tool discovery; use the returned input schemas. A routing decision is advisory, and a host may retain tool arguments. Do not infer execution or spending authority from a `CLOUD` decision. |
 
+## Script-first monitoring examples
+
+The [release scanner and exception gate](examples/script-first-monitoring/) show how to check versions and suppress repeated alerts without calling a model.
+
 ## Implemented surfaces
 
 - TypeScript adapters for Ollama, vLLM, LM Studio, ComfyUI, and Whisper-compatible HTTP servers.
