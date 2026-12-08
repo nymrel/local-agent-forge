@@ -18,7 +18,10 @@ as baseline.json, then run:
     python -B release_scan.py --baseline baseline.json
 
 Only successful, non-regressing observations can replace a prior version in the
-proposed baseline. An unavailable feed is not a clean bill of health. The script
+proposed baseline. An unavailable feed is not a clean bill of health:
+`needs_review` is true for feed errors, updates or regressions. Feed errors
+preserve the last successful baseline; they never become current observations.
+The script
 reads only the fixed public npm and GitHub release feeds in the source; it does
 not make private provider calls. A public upstream version does not confirm local
 installation, compatibility, or model access.

@@ -15,6 +15,21 @@ class ReleaseRadarTest(unittest.TestCase):
         r = report({"codex": "0.174.0"}, {"codex": {"error": "offline"}})
         self.assertEqual(r["baseline"]["codex"], "0.174.0")
         self.assertIn("codex", r["errors"])
+        self.assertTrue(r["needs_review"])
+
+    def test_partial_outage_keeps_successful_observation_and_requires_review(self):
+        r = report(
+            {"codex": "0.174.0", "wrangler": "4.1.0"},
+            {"codex": "0.174.0", "wrangler": {"error": "offline"}},
+        )
+        self.assertEqual(r["baseline"], {"codex": "0.174.0", "wrangler": "4.1.0"})
+        self.assertEqual(r["updates"], {})
+        self.assertTrue(r["needs_review"])
+
+    def test_first_observation_unavailable_requires_review(self):
+        r = report({}, {"codex": {"error": "offline"}})
+        self.assertEqual(r["baseline"], {})
+        self.assertTrue(r["needs_review"])
     def test_feed_rollback_never_rewrites_baseline(self):
         r = report({"codex": "0.174.0"}, {"codex": "0.173.0"})
         self.assertTrue(r["needs_review"])

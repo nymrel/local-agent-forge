@@ -38,7 +38,7 @@ def report(old, observed):
         if name in old and new > parse_version(old[name]):
             updates[name] = {"from": old[name], "to": val}
     return {"baseline": baseline, "updates": updates, "errors": errors,
-            "regressions": regressions, "needs_review": bool(updates or regressions)}
+            "regressions": regressions, "needs_review": bool(updates or regressions or errors)}
 
 def read_feed(name):
     try:
