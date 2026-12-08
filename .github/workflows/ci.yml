@@ -81,6 +81,7 @@ jobs:
       - name: Run isolated Python contracts
         run: |
           python -m unittest discover -s tests -p 'test_*.py'
+          python -B -m unittest discover -s examples/script-first-monitoring -p 'test_*.py'
           python -m compileall -q python/local_agent_forge
 
   packages:
